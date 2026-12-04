@@ -95,9 +95,24 @@ button.go:hover { transform: translateY(-2px); }
 button.go:active { transform: translateY(3px); }
 canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
 @media (prefers-reduced-motion: reduce) { button.go { transition: none; } }
+.bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -1; /* Убирает видео на самый задний план под весь сайт */
+  opacity: 0.35; /* Делает видео полупрозрачным, чтобы текст легко читался */
+  pointer-events: none; /* Чтобы видео не мешало нажимать на кнопки */
+}
+
 </style>
 
 <canvas id="fx" aria-hidden="true"></canvas>
+<video autoplay loop muted playsinline class="bg-video">
+  <source src="video.mp4" type="video/mp4">
+</video>
 <div class="wrap">
   <header class="hero">
     <div class="from"><span>Поздравление</span><strong>От Бабки Паша</strong></div>
